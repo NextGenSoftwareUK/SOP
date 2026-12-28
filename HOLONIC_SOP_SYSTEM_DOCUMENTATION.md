@@ -606,7 +606,7 @@ Get a token:
 ```bash
 curl -X POST http://localhost:5001/api/avatar/authenticate \
   -H "Content-Type: application/json" \
-  -d '{"username": "OASIS_ADMIN", "password": "Uppermall1!"}'
+  -d '{"username": "OASIS_ADMIN", "password": "<SITE_AVATAR_PASSWORD>"}'
 ```
 
 ### Workflow Endpoints
@@ -715,7 +715,7 @@ dotnet run
 # Re-auth if token has expired (JWT TTL is ~15 minutes)
 TOKEN=$(curl -s -X POST http://localhost:5001/api/avatar/authenticate \
   -H "Content-Type: application/json" \
-  -d '{"username":"OASIS_ADMIN","password":"Uppermall1!"}' \
+  -d '{"username":"OASIS_ADMIN","password":"<SITE_AVATAR_PASSWORD>"}' \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['result']['jwtToken'])")
 
 python3 -c "
@@ -753,7 +753,7 @@ npm run dev
 ### Step 5 — Authenticate in the SOP App
 
 Username: `OASIS_ADMIN`  
-Password: `Uppermall1!`
+Password: `<SITE_AVATAR_PASSWORD>`
 
 ---
 
